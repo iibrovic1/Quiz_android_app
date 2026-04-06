@@ -1,0 +1,31 @@
+package etf.ri.rma.rma26p19593.view
+
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
+import androidx.compose.material3.*
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.unit.dp
+import etf.ri.rma.rma26p19593.model.StatusKviz
+import etf.ri.rma.rma26p19593.R
+
+@Composable
+fun StatusIcon(status: StatusKviz) {
+
+    val (iconRes, description) = when (status) {
+        StatusKviz.PLAVA -> Pair(R.drawable.plava, "Plava")
+        StatusKviz.ZELENA -> Pair(R.drawable.zelena, "Zelena")
+        StatusKviz.ZUTA -> Pair(R.drawable.zuta, "Žuta")
+        StatusKviz.CRVENA -> Pair(R.drawable.crvena, "Crvena")
+    }
+
+    Icon(
+        painter = painterResource(id = iconRes),
+        contentDescription = description,
+        modifier = Modifier
+            .size(24.dp)
+            .testTag("kviz_status_icon")
+    )
+}

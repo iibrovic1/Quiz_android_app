@@ -1,18 +1,25 @@
 package etf.ri.rma.rma26p19593.model
 
 import java.time.LocalDateTime
+import java.util.Date
 
 data class Kviz(
-    var naziv: String,
-    var nazivPredmeta: String,
-    var datumPocetak: LocalDateTime,
-    var datumKraj: LocalDateTime,
-    var datumRada: LocalDateTime?,
-    var trajanje: Int,
-    var nazivGrupe: String,
-    var osvojeniBodovi: Float?
+    val naziv: String,
+    val nazivPredmeta: String,
+    val datumPocetak: LocalDateTime,
+    val datumKraj: LocalDateTime,
+    val datumRada: LocalDateTime?,
+    val trajanje: Int,
+    val nazivGrupe: String,
+    val osvojeniBodovi: Float?
 ){
 
-
-
+    fun getStatus(referentnoVrijeme: Date): StatusKviz {
+        return when {
+            datumRada != null -> StatusKviz.PLAVA
+            referentnoVrijeme.before(datumPocetak) -> StatusKviz.ZUTA
+            referentnoVrijeme.after(datumKraj) -> StatusKviz.CRVENA
+            else -> StatusKviz.ZELENA
+        }
+    }
 }
