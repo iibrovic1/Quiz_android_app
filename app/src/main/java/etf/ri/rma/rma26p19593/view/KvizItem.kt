@@ -20,8 +20,8 @@ import java.time.LocalDateTime
 @Composable
 fun KvizItem(kviz: Kviz) {
 
-    val referentnoVrijeme: LocalDateTime = getReferentDate()
-    val status = kviz.getStatus(referentnoVrijeme)
+    val referentnoVrijemeDate = KvizStaticData.getReferentDate()
+    val status = kviz.getStatus(referentnoVrijemeDate)
 
     Card(
         modifier = Modifier
