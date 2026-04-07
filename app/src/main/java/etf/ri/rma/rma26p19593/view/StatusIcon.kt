@@ -1,5 +1,6 @@
 package etf.ri.rma.rma26p19593.view
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.*
@@ -21,11 +22,11 @@ fun StatusIcon(status: StatusKviz) {
         StatusKviz.CRVENA -> Pair(R.drawable.crvena, "Crvena")
     }
 
-    Icon(
+    Image(
         painter = painterResource(id = iconRes),
         contentDescription = description,
         modifier = Modifier
-            .size(24.dp)
+            .size(16.dp)
             .testTag("kviz_status_icon")
     )
 }

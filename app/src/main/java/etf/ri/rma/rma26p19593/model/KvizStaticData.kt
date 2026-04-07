@@ -1,25 +1,86 @@
 package etf.ri.rma.rma26p19593.model
 import java.time.LocalDateTime
+import java.time.ZoneId
 import java.util.*;
 
 object KvizStaticData {
+
+    private val referentnoVrijeme = LocalDateTime.of(2025, 5, 1, 12, 0)
+
+    fun getReferentDate(): Date {
+        return Date.from(
+            referentnoVrijeme.atZone(ZoneId.systemDefault()).toInstant()
+        )
+    }
+
     private val sviKvizovi = listOf(
-        // Upisani predmet - svi statusi
-        Kviz("Spirala 1", "RMA", LocalDateTime.now().minusDays(10), LocalDateTime.now().plusDays(5), LocalDateTime.now().minusDays(2), 60, "Grupa 1", 10f), // PLAVA
-        Kviz("Spirala 2", "RMA", LocalDateTime.now().minusDays(1), LocalDateTime.now().plusDays(1), null, 60, "Grupa 1", null), // ZELENA
-        Kviz("Spirala 3", "RMA", LocalDateTime.now().plusDays(10), LocalDateTime.now().plusDays(15), null, 60, "Grupa 1", null), // ZUTA
-        Kviz("Prošli Kviz", "RMA", LocalDateTime.now().minusDays(20), LocalDateTime.now().minusDays(15), null, 60, "Grupa 1", null), // CRVENA
-        // Neupisani predmeti
-        Kviz("Uvodni Kviz", "TP", LocalDateTime.now().minusDays(5), LocalDateTime.now().plusDays(5), null, 45, "Grupa 2", null)
+
+        // ================= RMA (UPISAN) =================
+        Kviz("Spirala 1", "RMA",
+            referentnoVrijeme.minusDays(10),
+            referentnoVrijeme.plusDays(5),
+            referentnoVrijeme.minusDays(2),
+            60, "Grupa 1", 10f), // PLAVA
+
+        Kviz("Spirala 2", "RMA",
+            referentnoVrijeme.minusDays(1),
+            referentnoVrijeme.plusDays(1),
+            null,
+            60, "Grupa 1", null), // ZELENA
+
+        Kviz("Spirala 3", "RMA",
+            referentnoVrijeme.plusDays(5),
+            referentnoVrijeme.plusDays(10),
+            null,
+            60, "Grupa 2", null), // ŽUTA
+
+        Kviz("Završni", "RMA",
+            referentnoVrijeme.minusDays(10),
+            referentnoVrijeme.minusDays(5),
+            null,
+            60, "Grupa 2", null), // CRVENA
+
+
+        // ================= DM (NEUPISAN) =================
+        Kviz("DM Kviz 1", "DM",
+            referentnoVrijeme.plusDays(2),
+            referentnoVrijeme.plusDays(6),
+            null,
+            45, "Grupa 1", null),
+
+        Kviz("DM Kviz 2", "DM",
+            referentnoVrijeme.plusDays(3),
+            referentnoVrijeme.plusDays(7),
+            null,
+            45, "Grupa 2", null),
+
+
+        // ================= IM (NEUPISAN) =================
+        Kviz("IM Kviz 1", "IM",
+            referentnoVrijeme.plusDays(1),
+            referentnoVrijeme.plusDays(4),
+            null,
+            30, "Grupa 1", null),
+
+        Kviz("IM Kviz 2", "IM",
+            referentnoVrijeme.plusDays(6),
+            referentnoVrijeme.plusDays(9),
+            null,
+            30, "Grupa 2", null)
     )
 
-    fun getReferentDate(): Date = Date() // Trenutno vrijeme sistema
     fun getAll(): List<Kviz> = sviKvizovi
+
     fun getUpisani(): List<Kviz> {
-        val upisaniNazivi = PredmetStaticData.getUpisani().map { it.naziv }
-        return sviKvizovi.filter { it.nazivPredmeta in upisaniNazivi }
+        val upisani = PredmetStaticData.getUpisani().map { it.naziv }
+        return sviKvizovi.filter { it.nazivPredmeta in upisani }
     }
+
     fun getDone(): List<Kviz> = getUpisani().filter { it.datumRada != null }
-    fun getFuture(): List<Kviz> = getUpisani().filter { it.getStatus(getReferentDate()) == StatusKviz.ZUTA }
-    fun getNotTaken(): List<Kviz> = getUpisani().filter { it.getStatus(getReferentDate()) == StatusKviz.CRVENA }
+
+    fun getFuture(): List<Kviz> =
+        getUpisani().filter { it.getStatus(getReferentDate()) == StatusKviz.ZUTA }
+
+    fun getNotTaken(): List<Kviz> =
+        getUpisani().filter { it.getStatus(getReferentDate()) == StatusKviz.CRVENA }
 }

@@ -3,10 +3,11 @@ package etf.ri.rma.rma26p19593.viewmodel
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.lifecycle.ViewModel
 import etf.ri.rma.rma26p19593.model.Kviz
 import etf.ri.rma.rma26p19593.model.KvizStaticData
 
-class KlasaViewModel {
+class KlasaViewModel : ViewModel() {
 
     var selectedFilter by mutableStateOf("Svi moji kvizovi")
     var kvizovi by mutableStateOf(listOf<Kviz>())
