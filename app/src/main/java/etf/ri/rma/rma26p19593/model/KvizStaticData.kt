@@ -15,7 +15,8 @@ object KvizStaticData {
 
     private val sviKvizovi = listOf(
 
-        // ================= RMA (UPISAN) =================
+     // RMA (UPISAN)
+
         Kviz("Spirala 1", "RMA",
             referentnoVrijeme.minusDays(10),
             referentnoVrijeme.plusDays(5),
@@ -41,7 +42,8 @@ object KvizStaticData {
             60, "Grupa 2", null), // CRVENA
 
 
-        // ================= DM (NEUPISAN) =================
+        // DM (NEUPISAN)
+
         Kviz("DM Kviz 1", "DM",
             referentnoVrijeme.plusDays(2),
             referentnoVrijeme.plusDays(6),
@@ -55,7 +57,9 @@ object KvizStaticData {
             45, "Grupa 2", null),
 
 
-        // ================= IM (NEUPISAN) =================
+      //IM (NEUPISAN)
+
+
         Kviz("IM Kviz 1", "IM",
             referentnoVrijeme.plusDays(1),
             referentnoVrijeme.plusDays(4),

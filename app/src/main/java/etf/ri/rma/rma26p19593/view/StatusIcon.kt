@@ -23,7 +23,7 @@ fun StatusIcon(status: StatusKviz) {
     }
 
     Image(
-        painter = painterResource(id = iconRes),
+        painter = painterResource(iconRes),
         contentDescription = description,
         modifier = Modifier
             .size(16.dp)

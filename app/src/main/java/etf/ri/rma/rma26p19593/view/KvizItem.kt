@@ -27,70 +27,21 @@ import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 
 @Composable
-fun KvizItem(kviz: Kviz) {
-
-    val status = kviz.getStatus(KvizStaticData.getReferentDate())
-
-    val formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy")
-
-    val datum = when (status) {
-        StatusKviz.PLAVA -> kviz.datumRada?.format(formatter)
-        StatusKviz.ZUTA -> kviz.datumPocetak.format(formatter)
-        StatusKviz.ZELENA,
-        StatusKviz.CRVENA -> kviz.datumKraj.format(formatter)
-    }
+fun KvizItem(
+    kviz: Kviz,
+    status: StatusKviz,
+    modifier: Modifier = Modifier
+) {
 
     Card(
-        modifier = Modifier
+        modifier = modifier
             .padding(8.dp)
-            .fillMaxWidth()
-            .testTag("kviz_item_${kviz.naziv}"),
-        shape = RoundedCornerShape(20.dp)
+            .testTag("kviz_item_${kviz.naziv.replace(" ", "")}")
     ) {
 
         Column {
-
-            // HEADER
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(Color(0xFF90A4AE))
-                    .padding(12.dp)
-            ) {
-
-                Text(
-                    text = kviz.nazivPredmeta,
-                    style = MaterialTheme.typography.titleMedium
-                )
-
-                Box(modifier = Modifier.align(Alignment.TopEnd)) {
-                    StatusIcon(status)
-                }
-            }
-
-            // BODY
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(Color(0xFFECEFF1))
-                    .padding(12.dp)
-            ) {
-
-                Text(text = kviz.naziv)
-
-                Text(text = datum ?: "")
-
-                Spacer(modifier = Modifier.height(6.dp))
-
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    Text(text = "${kviz.trajanje} min")
-
-                    Text(text = kviz.osvojeniBodovi?.toString() ?: "")
-                }
-            }
+            KvizHeader(kviz.nazivPredmeta, status)
+            KvizBody(kviz, status)
         }
     }
 }

@@ -2,12 +2,25 @@ package etf.ri.rma.rma26p19593.model
 
 
 object GrupaStaticData {
-    fun getGrupaFromPredmet(nazivPredmeta: String): List<Grupa> {
 
-        return listOf(
-            Grupa("Grupa 1", nazivPredmeta),
-            Grupa("Grupa 2", nazivPredmeta),
-            Grupa("Grupa 3", nazivPredmeta)
-        )
+    //lista grupa za svaki predmet
+    private val sveGrupe = listOf(
+        // RMA
+        Grupa("Grupa 1", "RMA"),
+        Grupa("Grupa 2", "RMA"),
+
+        // DM
+        Grupa("Grupa 1", "DM"),
+        Grupa("Grupa 2", "DM"),
+        Grupa("Grupa 3", "DM"),
+
+        // IM
+        Grupa("Grupa 1", "IM"),
+        Grupa("Grupa 2", "IM")
+    )
+
+    //funkcija koja na osnovu naziva predmeta vraca listu grupa za taj predmet
+    fun getGrupaFromPredmet(nazivPredmeta: String): List<Grupa> {
+        return sveGrupe.filter { it.nazivPredmeta == nazivPredmeta }
     }
 }

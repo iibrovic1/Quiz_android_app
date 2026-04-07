@@ -13,33 +13,28 @@ import androidx.compose.ui.platform.testTag
 import etf.ri.rma.rma26p19593.model.Kviz
 import androidx.compose.foundation.lazy.items
 import androidx.compose.ui.unit.dp
+import etf.ri.rma.rma26p19593.viewmodel.KlasaViewModel
 
 @Composable
-fun KvizList(kvizovi: List<Kviz>) {
+fun KvizList(kvizovi: List<Kviz>, viewModel: KlasaViewModel) {
 
-    val rows = kvizovi.chunked(2) // dijeli u parove
+    val rows = kvizovi.chunked(2)
 
     LazyColumn(
-        modifier = Modifier
-            .fillMaxSize()
-            .testTag("listaKvizova")
+        modifier = Modifier.testTag("listaKvizova")
     ) {
         items(rows) { rowItems ->
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
+            Row(modifier = Modifier.fillMaxWidth()) {
 
                 rowItems.forEach { kviz ->
-                    Box(
+                    KvizItem(
+                        kviz = kviz,
+                        status = viewModel.getStatus(kviz),
                         modifier = Modifier.weight(1f)
-                    ) {
-                        KvizItem(kviz)
-                    }
+                    )
                 }
 
-                // ako je neparan broj → prazno mjesto
                 if (rowItems.size == 1) {
                     Spacer(modifier = Modifier.weight(1f))
                 }

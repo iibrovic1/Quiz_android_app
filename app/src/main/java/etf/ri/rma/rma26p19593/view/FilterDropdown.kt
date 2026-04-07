@@ -21,12 +21,13 @@ fun FilterDropdown(
     selected: String,
     onSelectedChange: (String) -> Unit
 ) {
+
     val options = listOf(
         "Svi moji kvizovi",
         "Svi kvizovi",
         "Urađeni kvizovi",
         "Budući kvizovi",
-        "Prošli kvizovi"
+        "Prošli kvizovi (neurađeni)"
     )
 
     var expanded by remember { mutableStateOf(false) }
@@ -34,9 +35,7 @@ fun FilterDropdown(
     ExposedDropdownMenuBox(
         expanded = expanded,
         onExpandedChange = { expanded = !expanded },
-        modifier = Modifier
-            .fillMaxWidth()
-            .testTag("filterKvizova")
+        modifier = Modifier.testTag("filterKvizova")
     ) {
 
         TextField(
@@ -54,11 +53,11 @@ fun FilterDropdown(
             expanded = expanded,
             onDismissRequest = { expanded = false }
         ) {
-            options.forEach { option ->
+            options.forEach {
                 DropdownMenuItem(
-                    text = { Text(option) },
+                    text = { Text(it) },
                     onClick = {
-                        onSelectedChange(option)
+                        onSelectedChange(it)
                         expanded = false
                     }
                 )
