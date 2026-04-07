@@ -12,14 +12,27 @@ object GrupaStaticData {
         // DM
         Grupa("Grupa 1", "DM"),
         Grupa("Grupa 2", "DM"),
-        Grupa("Grupa 3", "DM"),
+
 
         // IM
         Grupa("Grupa 1", "IM"),
-        Grupa("Grupa 2", "IM")
+        Grupa("Grupa 2", "IM"),
+
+        //RPR
+        Grupa("Grupa 1", "RPR"),
+        Grupa("Grupa 2", "RPR"),
     )
 
-    //funkcija koja na osnovu naziva predmeta vraca listu grupa za taj predmet
+    private val upisaneGrupe = mutableListOf(
+        Grupa("Grupa 1", "RMA"),
+        Grupa("Grupa 2", "RMA")
+    )
+    fun getUpisane(): List<Grupa> = upisaneGrupe
+    fun upisi(grupa: Grupa) {
+        if (!upisaneGrupe.contains(grupa)) {
+            upisaneGrupe.add(grupa)
+        }
+    }
     fun getGrupaFromPredmet(nazivPredmeta: String): List<Grupa> {
         return sveGrupe.filter { it.nazivPredmeta == nazivPredmeta }
     }

@@ -5,6 +5,7 @@ import java.util.*;
 
 object KvizStaticData {
 
+    //trenutno vrijeme
     private val referentnoVrijeme = LocalDateTime.of(2025, 5, 1, 12, 0)
 
     fun getReferentDate(): Date {
@@ -13,6 +14,7 @@ object KvizStaticData {
         )
     }
 
+    //lista -svi kvizovi u sistemu, vec upisan/neupisan pri pokretanju
     private val sviKvizovi = listOf(
 
      // RMA (UPISAN)
@@ -33,7 +35,7 @@ object KvizStaticData {
             referentnoVrijeme.plusDays(5),
             referentnoVrijeme.plusDays(10),
             null,
-            60, "Grupa 2", null), // ŽUTA
+            60, "Grupa 2", null), // ZUTA
 
         Kviz("Završni", "RMA",
             referentnoVrijeme.minusDays(10),
@@ -57,7 +59,8 @@ object KvizStaticData {
             45, "Grupa 2", null),
 
 
-      //IM (NEUPISAN)
+
+        //IM (NEUPISAN)
 
 
         Kviz("IM Kviz 1", "IM",
@@ -70,14 +73,36 @@ object KvizStaticData {
             referentnoVrijeme.plusDays(6),
             referentnoVrijeme.plusDays(9),
             null,
+            30, "Grupa 2", null),
+
+
+        // RPR (NEUPISAN)
+
+        Kviz("RPR Kviz 1", "RPR",
+            referentnoVrijeme.plusDays(1),
+            referentnoVrijeme.plusDays(4),
+            null,
+            30, "Grupa 1", null),
+
+        Kviz("RPR Kviz 2", "RPR",
+            referentnoVrijeme.minusDays(6),
+            referentnoVrijeme.minusDays(5),
+            null,
             30, "Grupa 2", null)
-    )
+
+        )
 
     fun getAll(): List<Kviz> = sviKvizovi
 
     fun getUpisani(): List<Kviz> {
-        val upisani = PredmetStaticData.getUpisani().map { it.naziv }
-        return sviKvizovi.filter { it.nazivPredmeta in upisani }
+        val upisaneGrupe = GrupaStaticData.getUpisane()
+
+        return sviKvizovi.filter { kviz ->
+            upisaneGrupe.any {
+                it.naziv == kviz.nazivGrupe &&
+                        it.nazivPredmeta == kviz.nazivPredmeta
+            }
+        }
     }
 
     fun getDone(): List<Kviz> = getUpisani().filter { it.datumRada != null }

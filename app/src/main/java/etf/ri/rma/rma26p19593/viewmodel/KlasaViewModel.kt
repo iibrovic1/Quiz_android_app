@@ -9,6 +9,7 @@ import etf.ri.rma.rma26p19593.model.KvizStaticData
 import etf.ri.rma.rma26p19593.model.PredmetStaticData
 import etf.ri.rma.rma26p19593.model.StatusKviz
 import etf.ri.rma.rma26p19593.model.Grupa
+import etf.ri.rma.rma26p19593.model.GrupaStaticData
 import etf.ri.rma.rma26p19593.model.Predmet
 class KlasaViewModel : ViewModel() {
 
@@ -39,9 +40,15 @@ class KlasaViewModel : ViewModel() {
     }
 
     fun upisi() {
-        selectedPredmet?.let {
-            PredmetStaticData.upisiKorisnika(it)
+        val predmet = selectedPredmet
+        val grupa = selectedGrupa
+
+        if (predmet != null && grupa != null) {
+            PredmetStaticData.upisiKorisnika(predmet)
+            GrupaStaticData.upisi(grupa)
+
             loadKvizovi()
+
             selectedPredmet = null
             selectedGrupa = null
         }

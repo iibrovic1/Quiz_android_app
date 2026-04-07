@@ -14,17 +14,17 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            // Kreiranje instance ViewModela
+          
             val viewModel = remember { KlasaViewModel() }
 
-            // Početno učitavanje kvizova kada se aplikacija pokrene
+
             LaunchedEffect(Unit) {
                 viewModel.loadKvizovi()
             }
 
             MaterialTheme {
                 Surface(color = MaterialTheme.colorScheme.background) {
-                    // Poziv glavnog ekrana koji ste definisali u KvizScreen.kt
+
                     KvizScreen(viewModel = viewModel)
                 }
             }
