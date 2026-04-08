@@ -14,7 +14,7 @@ object KvizStaticData {
         )
     }
 
-    //lista -svi kvizovi u sistemu, vec upisan/neupisan pri pokretanju
+
     private val sviKvizovi = listOf(
 
      // RMA (UPISAN)

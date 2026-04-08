@@ -18,7 +18,7 @@ import java.time.format.DateTimeFormatter
 @Composable
 fun KvizBody(kviz: Kviz, status: StatusKviz) {
 
-    val formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy")
+    val formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy") //formatiran datum radi izgleda
 
     val datum = when (status) {
         StatusKviz.PLAVA -> kviz.datumRada?.format(formatter)

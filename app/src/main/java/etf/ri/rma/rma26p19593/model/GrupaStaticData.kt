@@ -1,9 +1,8 @@
 package etf.ri.rma.rma26p19593.model
 
-
+//podaci o svim grupama po predmetu
 object GrupaStaticData {
 
-    //lista grupa za svaki predmet
     private val sveGrupe = listOf(
         // RMA
         Grupa("Grupa 1", "RMA"),
@@ -23,6 +22,8 @@ object GrupaStaticData {
         Grupa("Grupa 2", "RPR"),
     )
 
+
+    //gdje je upisan na pocetku
     private val upisaneGrupe = mutableListOf(
         Grupa("Grupa 1", "RMA"),
         Grupa("Grupa 2", "RMA")
