@@ -22,7 +22,7 @@ fun StatusIcon(status: StatusKviz) {
         StatusKviz.ZUTA -> Pair(R.drawable.zuta, "Žuta")
         StatusKviz.CRVENA -> Pair(R.drawable.crvena, "Crvena")
     }
-//onda se na osnovu tog para, kreira image odnosno indikator
+//onda se na osnovu tog para kreira image odnosno indikator statusa
     Image(
         painter = painterResource(iconRes),
         contentDescription = description,

@@ -22,21 +22,21 @@ fun Dropdown(
     options: List<String>,
     onSelected: (String) -> Unit
 ) {
-    var expanded by remember { mutableStateOf(false) }
+    var expanded by remember { mutableStateOf(false) } //da li je otvoren dropdown
 
     ExposedDropdownMenuBox(
         expanded = expanded,
-        onExpandedChange = { expanded = !expanded }
+        onExpandedChange = { expanded = !expanded }  //kad se odabere opcija, zatvara se dropdown
     ) {
 
         TextField(
             value = selected,
             onValueChange = {},
-            readOnly = true,
+            readOnly = true, //nema pisanja
             label = { Text(label) },
             trailingIcon = {
                 ExposedDropdownMenuDefaults.TrailingIcon(expanded)
-            },
+            }, //strelica koja se rotira
             modifier = Modifier.menuAnchor().fillMaxWidth()
         )
 

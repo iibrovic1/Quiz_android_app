@@ -14,10 +14,8 @@ import etf.ri.rma.rma26p19593.model.Predmet
 class KlasaViewModel : ViewModel() {
 
     var selectedFilter by mutableStateOf("Svi moji kvizovi")
-        private set
 
     var kvizovi by mutableStateOf(listOf<Kviz>())
-        private set
 
     var selectedGodina by mutableStateOf("")
     var selectedPredmet by mutableStateOf<Predmet?>(null)
@@ -34,7 +32,7 @@ class KlasaViewModel : ViewModel() {
             "Svi kvizovi" -> KvizStaticData.getAll()
             "Urađeni kvizovi" -> KvizStaticData.getDone()
             "Budući kvizovi" -> KvizStaticData.getFuture()
-            "Prošli kvizovi (neurađeni)" -> KvizStaticData.getNotTaken()
+            "Prošli kvizovi" -> KvizStaticData.getNotTaken()
             else -> emptyList()
         }.sortedBy { it.datumPocetak }
     }

@@ -20,8 +20,10 @@ fun KvizBody(kviz: Kviz, status: StatusKviz) {
 
     val formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy") //formatiran datum radi izgleda
 
+
+    //na osnovu statusa Kviza, koji se datum Kviza pokazuje
     val datum = when (status) {
-        StatusKviz.PLAVA -> kviz.datumRada?.format(formatter)
+        StatusKviz.PLAVA -> kviz.datumRada?.format(formatter)   //formatirani datumi
         StatusKviz.ZUTA -> kviz.datumPocetak.format(formatter)
         StatusKviz.ZELENA,
         StatusKviz.CRVENA -> kviz.datumKraj.format(formatter)
@@ -43,7 +45,7 @@ fun KvizBody(kviz: Kviz, status: StatusKviz) {
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Text("${kviz.trajanje} min")
-            Text(kviz.osvojeniBodovi?.toString() ?: "")
+            Text(kviz.osvojeniBodovi?.toString() ?: "")   //ako nije null da prikaze broj bodova
         }
     }
 }

@@ -27,7 +27,7 @@ fun FilterDropdown(
         "Svi kvizovi",
         "Urađeni kvizovi",
         "Budući kvizovi",
-        "Prošli kvizovi (neurađeni)"
+        "Prošli kvizovi"
     )
 
     var expanded by remember { mutableStateOf(false) }

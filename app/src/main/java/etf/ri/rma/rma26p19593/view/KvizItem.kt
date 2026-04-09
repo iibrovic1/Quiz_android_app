@@ -26,6 +26,8 @@ import etf.ri.rma.rma26p19593.model.KvizStaticData.getReferentDate
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 
+
+//funkcija koja spaja KvizBody i KvizHeader u Card tjst jedan Kviz
 @Composable
 fun KvizItem(
     kviz: Kviz,

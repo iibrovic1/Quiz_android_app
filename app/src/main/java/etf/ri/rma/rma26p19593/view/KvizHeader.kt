@@ -17,12 +17,13 @@ fun KvizHeader(predmet: String, status: StatusKviz) {
 
     Box(
         modifier = Modifier
-            .fillMaxWidth()
-            .background(Color(0xFFB0BEC5))
+            .fillMaxWidth()   //header zauzima max sirinu, a samo potrebnu duzinu, sa paddingom i svime
+            .background(Color(0xFFB0BEC5)) //malo tamnija boja headera
             .padding(12.dp)
     ) {
 
         Text(text = predmet)
+
 
         Box(modifier = Modifier.align(Alignment.TopEnd)) {
             StatusIcon(status)
