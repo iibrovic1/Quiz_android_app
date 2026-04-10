@@ -15,18 +15,12 @@ data class Kviz(
 ){
 
     //funkcija koja vraca status kviza na osnovu vremena trenutnog
-    fun getStatus(referentnoVrijeme: Date): StatusKviz {
-
-       //morala pretvorit u localdatetime jer je u postavci definisano da
-        //getReferentDate() vraca Date, a ovako mi lakse poredit sa isBefore, isAfter koji su za localDate
-
-        //predstavlja to trenutno vrijeme
-        val ref = java.time.LocalDateTime.ofInstant(referentnoVrijeme.toInstant(), java.time.ZoneId.systemDefault())
+    fun getStatus(referentnoVrijeme: LocalDateTime): StatusKviz {
 
         return when {
             datumRada != null -> StatusKviz.PLAVA
-            ref.isBefore(datumPocetak) -> StatusKviz.ZUTA
-            ref.isAfter(datumKraj) -> StatusKviz.CRVENA
+            referentnoVrijeme.isBefore(datumPocetak) -> StatusKviz.ZUTA
+            referentnoVrijeme.isAfter(datumKraj) -> StatusKviz.CRVENA
             else -> StatusKviz.ZELENA
         }
     }

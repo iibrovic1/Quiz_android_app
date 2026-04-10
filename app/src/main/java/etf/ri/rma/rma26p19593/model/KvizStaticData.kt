@@ -8,10 +8,8 @@ object KvizStaticData {
     //trenutno vrijeme
     private val referentnoVrijeme = LocalDateTime.of(2025, 5, 1, 12, 0)
 
-    fun getReferentDate(): Date {
-        return Date.from(
-            referentnoVrijeme.atZone(ZoneId.systemDefault()).toInstant()
-        )
+    fun getReferentDate(): LocalDateTime {
+        return referentnoVrijeme
     }
 
 
