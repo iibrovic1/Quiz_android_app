@@ -32,7 +32,7 @@ class KlasaViewModel : ViewModel() {
             "Svi kvizovi" -> KvizStaticData.getAll()
             "Urađeni kvizovi" -> KvizStaticData.getDone()
             "Budući kvizovi" -> KvizStaticData.getFuture()
-            "Prošli kvizovi" -> KvizStaticData.getNotTaken()
+            "Prošli kvizovi (neurađeni)" -> KvizStaticData.getNotTaken()
             else -> emptyList()
         }.sortedBy { it.datumPocetak }
     }
