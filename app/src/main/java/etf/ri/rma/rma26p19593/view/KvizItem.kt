@@ -38,7 +38,7 @@ fun KvizItem(
     Card(
         modifier = modifier
             .padding(8.dp)
-            .testTag("kviz_item_${kviz.naziv.replace(" ", "")}")
+            .testTag("kviz_item_${kviz.naziv}")
     ) {
 
         Column {

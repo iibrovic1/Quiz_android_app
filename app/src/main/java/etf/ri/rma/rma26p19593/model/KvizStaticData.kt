@@ -17,19 +17,19 @@ object KvizStaticData {
 
      // RMA (UPISAN)
 
-        Kviz("Spirala 1", "RMA",
+        Kviz("Spirala1", "RMA",
             referentnoVrijeme.minusDays(10),
             referentnoVrijeme.plusDays(5),
             referentnoVrijeme.minusDays(2),
             60, "Grupa 1", 10f), // PLAVA
 
-        Kviz("Spirala 2", "RMA",
+        Kviz("Spirala2", "RMA",
             referentnoVrijeme.minusDays(1),
             referentnoVrijeme.plusDays(1),
             null,
             60, "Grupa 1", null), // ZELENA
 
-        Kviz("Spirala 3", "RMA",
+        Kviz("Spirala3", "RMA",
             referentnoVrijeme.plusDays(5),
             referentnoVrijeme.plusDays(10),
             null,
@@ -44,13 +44,13 @@ object KvizStaticData {
 
         // DM (NEUPISAN)
 
-        Kviz("DM Kviz 1", "DM",
+        Kviz("DM-Kviz1", "DM",
             referentnoVrijeme.plusDays(2),
             referentnoVrijeme.plusDays(6),
             null,
             45, "Grupa 1", null),
 
-        Kviz("DM Kviz 2", "DM",
+        Kviz("DM-Kviz2", "DM",
             referentnoVrijeme.plusDays(3),
             referentnoVrijeme.plusDays(7),
             null,
@@ -61,13 +61,13 @@ object KvizStaticData {
         //IM (NEUPISAN)
 
 
-        Kviz("IM Kviz 1", "IM",
+        Kviz("IM-Kviz1", "IM",
             referentnoVrijeme.plusDays(1),
             referentnoVrijeme.plusDays(4),
             null,
             30, "Grupa 1", null),
 
-        Kviz("IM Kviz 2", "IM",
+        Kviz("IM-Kviz2", "IM",
             referentnoVrijeme.plusDays(6),
             referentnoVrijeme.plusDays(9),
             null,
@@ -76,13 +76,13 @@ object KvizStaticData {
 
         // RPR (NEUPISAN)
 
-        Kviz("RPR Kviz 1", "RPR",
+        Kviz("RPR-Kviz1", "RPR",
             referentnoVrijeme.plusDays(1),
             referentnoVrijeme.plusDays(4),
             null,
             30, "Grupa 1", null),
 
-        Kviz("RPR Kviz 2", "RPR",
+        Kviz("RPR-Kviz2", "RPR",
             referentnoVrijeme.minusDays(6),
             referentnoVrijeme.minusDays(5),
             null,
