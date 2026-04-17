@@ -15,7 +15,7 @@ class KlasaViewModel : ViewModel() {
     var selectedPredmet by mutableStateOf<Predmet?>(null)
     var selectedGrupa by mutableStateOf<Grupa?>(null)
 
-    // 🔥 učitaj kvizove odmah na startu
+
     init {
         loadKvizovi()
     }
@@ -31,12 +31,12 @@ class KlasaViewModel : ViewModel() {
             "Svi kvizovi" -> KvizStaticData.getAll()
             "Urađeni kvizovi" -> KvizStaticData.getDone()
             "Budući kvizovi" -> KvizStaticData.getFuture()
-            "Prošli kvizovi" -> KvizStaticData.getNotTaken()
+            "Prošli kvizovi (neurađeni)" -> KvizStaticData.getNotTaken()
             else -> emptyList()
         }.sortedBy { it.datumPocetak }
     }
 
-    // 🔥 OVO TI JE FALILO
+
     fun upisi() {
         val predmet = selectedPredmet
         val grupa = selectedGrupa
