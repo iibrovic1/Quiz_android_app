@@ -1,4 +1,4 @@
-package etf.ri.rma.rma26p19593.view
+package etf.ri.rma.rma26p19593.ui.components
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
@@ -8,8 +8,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import etf.ri.rma.rma26p19593.model.GrupaStaticData
-import etf.ri.rma.rma26p19593.model.PredmetStaticData
+import etf.ri.rma.rma26p19593.data.GrupaStaticData
+import etf.ri.rma.rma26p19593.data.PredmetStaticData
 import etf.ri.rma.rma26p19593.viewmodel.KlasaViewModel
 
 @Composable

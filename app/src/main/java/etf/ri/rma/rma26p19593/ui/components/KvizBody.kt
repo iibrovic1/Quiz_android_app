@@ -1,4 +1,4 @@
-package etf.ri.rma.rma26p19593.view
+package etf.ri.rma.rma26p19593.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -11,8 +11,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import etf.ri.rma.rma26p19593.model.Kviz
-import etf.ri.rma.rma26p19593.model.StatusKviz
+import etf.ri.rma.rma26p19593.data.Kviz
+import etf.ri.rma.rma26p19593.data.StatusKviz
 import java.time.format.DateTimeFormatter
 
 @Composable

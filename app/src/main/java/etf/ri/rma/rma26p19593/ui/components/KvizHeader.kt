@@ -1,4 +1,4 @@
-package etf.ri.rma.rma26p19593.view
+package etf.ri.rma.rma26p19593.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -10,7 +10,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import etf.ri.rma.rma26p19593.model.StatusKviz
+import etf.ri.rma.rma26p19593.data.StatusKviz
 
 @Composable
 fun KvizHeader(predmet: String, status: StatusKviz) {

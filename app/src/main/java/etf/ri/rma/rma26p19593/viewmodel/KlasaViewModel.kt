@@ -4,22 +4,21 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
-import etf.ri.rma.rma26p19593.model.Kviz
-import etf.ri.rma.rma26p19593.model.KvizStaticData
-import etf.ri.rma.rma26p19593.model.PredmetStaticData
-import etf.ri.rma.rma26p19593.model.StatusKviz
-import etf.ri.rma.rma26p19593.model.Grupa
-import etf.ri.rma.rma26p19593.model.GrupaStaticData
-import etf.ri.rma.rma26p19593.model.Predmet
+import etf.ri.rma.rma26p19593.data.*
+
 class KlasaViewModel : ViewModel() {
 
     var selectedFilter by mutableStateOf("Svi moji kvizovi")
-
     var kvizovi by mutableStateOf(listOf<Kviz>())
 
     var selectedGodina by mutableStateOf("")
     var selectedPredmet by mutableStateOf<Predmet?>(null)
     var selectedGrupa by mutableStateOf<Grupa?>(null)
+
+    // 🔥 učitaj kvizove odmah na startu
+    init {
+        loadKvizovi()
+    }
 
     fun setFilter(filter: String) {
         selectedFilter = filter
@@ -32,11 +31,12 @@ class KlasaViewModel : ViewModel() {
             "Svi kvizovi" -> KvizStaticData.getAll()
             "Urađeni kvizovi" -> KvizStaticData.getDone()
             "Budući kvizovi" -> KvizStaticData.getFuture()
-            "Prošli kvizovi (neurađeni)" -> KvizStaticData.getNotTaken()
+            "Prošli kvizovi" -> KvizStaticData.getNotTaken()
             else -> emptyList()
         }.sortedBy { it.datumPocetak }
     }
 
+    // 🔥 OVO TI JE FALILO
     fun upisi() {
         val predmet = selectedPredmet
         val grupa = selectedGrupa

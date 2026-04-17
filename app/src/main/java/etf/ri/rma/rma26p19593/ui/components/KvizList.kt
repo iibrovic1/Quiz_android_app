@@ -1,18 +1,15 @@
-package etf.ri.rma.rma26p19593.view
+package etf.ri.rma.rma26p19593.ui.components
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import etf.ri.rma.rma26p19593.model.Kviz
+import etf.ri.rma.rma26p19593.data.Kviz
 import androidx.compose.foundation.lazy.items
-import androidx.compose.ui.unit.dp
+import etf.ri.rma.rma26p19593.data.KvizStaticData
 import etf.ri.rma.rma26p19593.viewmodel.KlasaViewModel
 
 

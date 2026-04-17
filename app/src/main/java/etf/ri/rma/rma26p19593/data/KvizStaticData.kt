@@ -1,7 +1,5 @@
-package etf.ri.rma.rma26p19593.model
+package etf.ri.rma.rma26p19593.data
 import java.time.LocalDateTime
-import java.time.ZoneId
-import java.util.*;
 
 object KvizStaticData {
 

@@ -1,4 +1,4 @@
-package etf.ri.rma.rma26p19593.view
+package etf.ri.rma.rma26p19593.ui.components
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.DropdownMenuItem

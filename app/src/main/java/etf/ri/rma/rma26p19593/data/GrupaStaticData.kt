@@ -1,4 +1,4 @@
-package etf.ri.rma.rma26p19593.model
+package etf.ri.rma.rma26p19593.data
 
 //podaci o svim grupama po predmetu
 object GrupaStaticData {
