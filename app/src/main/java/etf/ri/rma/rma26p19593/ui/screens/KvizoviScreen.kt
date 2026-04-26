@@ -10,6 +10,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import etf.ri.rma.rma26p19593.ui.components.KvizList
 import etf.ri.rma.rma26p19593.viewmodel.KlasaViewModel
@@ -24,10 +25,15 @@ fun KvizoviScreen(navController: NavController, viewModel: KlasaViewModel) {
             TopAppBar(
                 title = { Text(viewModel.selectedFilter) },
                 navigationIcon = {
-                    IconButton(onClick = {
-                        navController.popBackStack()
-                    }) {
-                        Text("←")
+                    IconButton(
+                        onClick = {
+                            navController.popBackStack()
+                        }
+                    ) {
+                        Text(
+                            text = "←",
+                            fontSize = 28.sp
+                        )
                     }
                 }
             )
