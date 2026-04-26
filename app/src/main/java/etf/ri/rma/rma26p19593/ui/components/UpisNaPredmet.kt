@@ -28,30 +28,43 @@ fun UpisNaPredmet(viewModel: KlasaViewModel) {
 
     Column(modifier = Modifier.padding(16.dp)) {
 
-        Dropdown("Godina", viewModel.selectedGodina, godine) {
-            viewModel.selectedGodina = it
-            viewModel.selectedPredmet = null
-            viewModel.selectedGrupa = null
-        }
+        //u Dropdown.kt je implementirano kao ExposedDropdownMenuBox
+        //da ne ponavljam velik kod svaki put
+
+        Dropdown(
+            "Godina",
+            viewModel.selectedGodina,
+            godine,
+            {
+                viewModel.selectedGodina = it
+                viewModel.selectedPredmet = null
+                viewModel.selectedGrupa = null
+            },
+            "odabirGodina"
+        )
 
         Dropdown(
             "Predmet",
             viewModel.selectedPredmet?.naziv ?: "",
-            dostupniPredmeti.map { it.naziv }
-        ) {
-            viewModel.selectedPredmet =
-                dostupniPredmeti.find { p -> p.naziv == it }
-            viewModel.selectedGrupa = null
-        }
+            dostupniPredmeti.map { it.naziv },
+            {
+                viewModel.selectedPredmet =
+                    dostupniPredmeti.find { p -> p.naziv == it }
+                viewModel.selectedGrupa = null
+            },
+            "odabirPredmet"
+        )
 
         Dropdown(
             "Grupa",
             viewModel.selectedGrupa?.naziv ?: "",
-            dostupneGrupe.map { it.naziv }
-        ) {
-            viewModel.selectedGrupa =
-                dostupneGrupe.find { g -> g.naziv == it }
-        }
+            dostupneGrupe.map { it.naziv },
+            {
+                viewModel.selectedGrupa =
+                    dostupneGrupe.find { g -> g.naziv == it }
+            },
+            "odabirGrupa"
+        )
 
         Button(
             onClick = { viewModel.upisi() },

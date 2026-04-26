@@ -13,6 +13,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -20,13 +21,15 @@ fun Dropdown(
     label: String,
     selected: String,
     options: List<String>,
-    onSelected: (String) -> Unit
+    onSelected: (String) -> Unit,
+    testTag: String
 ) {
     var expanded by remember { mutableStateOf(false) } //da li je otvoren dropdown
 
     ExposedDropdownMenuBox(
         expanded = expanded,
-        onExpandedChange = { expanded = !expanded }  //kad se odabere opcija, zatvara se dropdown
+        onExpandedChange = { expanded = !expanded },
+        modifier = Modifier.testTag(testTag)
     ) {
 
         TextField(
