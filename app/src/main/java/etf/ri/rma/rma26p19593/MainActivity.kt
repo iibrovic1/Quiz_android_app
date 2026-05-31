@@ -19,16 +19,10 @@ class MainActivity : ComponentActivity() {
 
         setContent {
 
-            LaunchedEffect(Unit) {
-
-                AccountRepository.postaviHash("demo")
-
-                val kvizovi = KvizRepository.getAll()
-
-                println("BROJ KVIZOVA = ${kvizovi.size}")
+            setContent {
+                AppNavigation()
             }
 
-            AppNavigation()
         }
     }
 }

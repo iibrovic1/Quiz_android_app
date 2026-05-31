@@ -16,7 +16,11 @@ import etf.ri.rma.rma26p19593.data.models.Kviz
 
 //Lista Kvizova (KvizItem-a)
 @Composable
-fun KvizList(kvizovi: List<Kviz>, viewModel: KlasaViewModel) {
+fun KvizList(
+    kvizovi: List<Kviz>,
+    viewModel: KlasaViewModel,
+    onKvizClick: (Kviz) -> Unit
+){
 
     val rows = kvizovi.chunked(2) //chunked metoda dijeli listu na listu listi od 2 elementa (kviza)
 
@@ -33,6 +37,9 @@ fun KvizList(kvizovi: List<Kviz>, viewModel: KlasaViewModel) {
                     KvizItem(
                         kviz = kviz,
                         status = viewModel.getStatus(kviz),
+                        onClick = {
+                            onKvizClick(kviz)
+                        },
                         modifier = Modifier.weight(1f)
                     )
                 } //za svaki kviz u redu od 2 ili 1 kviz napravi kvizItem

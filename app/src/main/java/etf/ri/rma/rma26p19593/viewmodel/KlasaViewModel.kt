@@ -13,8 +13,19 @@ import etf.ri.rma.rma26p19593.data.repositories.KvizRepository
 import etf.ri.rma.rma26p19593.data.repositories.PredmetIGrupaRepository
 import kotlinx.coroutines.launch
 import etf.ri.rma.rma26p19593.data.models.StatusKviz
+import etf.ri.rma.rma26p19593.data.models.Pitanje
+import etf.ri.rma.rma26p19593.data.repositories.PitanjeKvizRepository
+import etf.ri.rma.rma26p19593.data.models.KvizTaken
+import etf.ri.rma.rma26p19593.data.repositories.TakeKvizRepository
+import etf.ri.rma.rma26p19593.data.repositories.OdgovorRepository
 
 class KlasaViewModel : ViewModel() {
+
+    var trenutniKvizTaken by mutableStateOf<KvizTaken?>(null)
+
+    var pitanja by mutableStateOf<List<Pitanje>>(emptyList())
+
+    var rezultat by mutableStateOf<Int?>(null)
 
     var selectedFilter by mutableStateOf("Svi moji kvizovi")
 
@@ -42,6 +53,15 @@ class KlasaViewModel : ViewModel() {
         }
     }
 
+    fun zapocniKviz(idKviza: Int) {
+
+        viewModelScope.launch {
+
+            trenutniKvizTaken =
+                TakeKvizRepository
+                    .zapocniKviz(idKviza)
+        }
+    }
     fun setFilter(filter: String) {
         selectedFilter = filter
         loadKvizovi()
@@ -118,5 +138,34 @@ class KlasaViewModel : ViewModel() {
 
     fun getStatus(kviz: Kviz): StatusKviz {
         return StatusKviz.ZELENA
+    }
+
+    fun ucitajPitanja(idKviza: Int) {
+
+        viewModelScope.launch {
+
+            pitanja =
+                PitanjeKvizRepository
+                    .getPitanja(idKviza)
+        }
+    }
+
+    fun posaljiOdgovor(
+        idPitanje: Int,
+        odgovor: Int
+    ) {
+
+        val kvizTaken = trenutniKvizTaken ?: return
+
+        viewModelScope.launch {
+
+            rezultat =
+                OdgovorRepository
+                    .postaviOdgovorKviz(
+                        kvizTaken.id,
+                        idPitanje,
+                        odgovor
+                    )
+        }
     }
 }

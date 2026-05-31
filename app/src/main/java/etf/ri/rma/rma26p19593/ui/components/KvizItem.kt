@@ -8,6 +8,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import etf.ri.rma.rma26p19593.data.models.*
+import androidx.compose.foundation.clickable
 
 
 //funkcija koja spaja KvizBody i KvizHeader u Card tjst jedan Kviz
@@ -15,12 +16,16 @@ import etf.ri.rma.rma26p19593.data.models.*
 fun KvizItem(
     kviz: Kviz,
     status: StatusKviz,
+    onClick: () -> Unit,
     modifier: Modifier = Modifier
-) {
+){
 
     Card(
         modifier = modifier
             .padding(8.dp)
+            .clickable {
+                onClick()
+            }
             .testTag("kviz_item_${kviz.naziv}")
     ) {
 

@@ -41,7 +41,15 @@ fun KvizoviScreen(navController: NavController, viewModel: KlasaViewModel) {
     ) { padding ->
 
         Column(modifier = Modifier.padding(padding)) {
-            KvizList(viewModel.kvizovi, viewModel)
+            KvizList(
+                kvizovi = viewModel.kvizovi,
+                viewModel = viewModel,
+                onKvizClick = {
+                    navController.navigate(
+                        "pitanja/${it.id}"
+                    )
+                }
+            )
         }
     }
 }

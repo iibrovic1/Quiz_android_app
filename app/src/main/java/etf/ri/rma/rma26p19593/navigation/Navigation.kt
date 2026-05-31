@@ -8,7 +8,7 @@ import androidx.navigation.compose.rememberNavController
 import etf.ri.rma.rma26p19593.ui.screens.FilterScreen
 import etf.ri.rma.rma26p19593.ui.screens.KvizoviScreen
 import etf.ri.rma.rma26p19593.viewmodel.KlasaViewModel
-
+import etf.ri.rma.rma26p19593.ui.screens.PitanjaScreen
 @Composable
 fun AppNavigation(viewModel: KlasaViewModel = viewModel()) {
 
@@ -25,6 +25,19 @@ fun AppNavigation(viewModel: KlasaViewModel = viewModel()) {
 
         composable("kvizovi") {
             KvizoviScreen(navController, viewModel)
+        }
+
+        composable("pitanja/{id}") { backStackEntry ->
+
+            val id =
+                backStackEntry.arguments
+                    ?.getString("id")
+                    ?.toIntOrNull() ?: 0
+
+            PitanjaScreen(
+                idKviza = id,
+                viewModel = viewModel
+            )
         }
     }
 }
