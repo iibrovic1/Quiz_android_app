@@ -18,6 +18,7 @@ object KvizRepository {
     }
 
     suspend fun getUpisani(): List<Kviz> {
-        return emptyList()
+        val hash = AccountRepository.getHash()
+        return RetrofitInstance.api.getUpisaniKvizovi(hash)
     }
 }

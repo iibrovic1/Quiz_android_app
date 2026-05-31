@@ -7,10 +7,11 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import etf.ri.rma.rma26p19593.data.Kviz
+
 import androidx.compose.foundation.lazy.items
-import etf.ri.rma.rma26p19593.data.KvizStaticData
+
 import etf.ri.rma.rma26p19593.viewmodel.KlasaViewModel
+import etf.ri.rma.rma26p19593.data.models.Kviz
 
 
 //Lista Kvizova (KvizItem-a)

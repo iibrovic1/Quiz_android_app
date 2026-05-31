@@ -10,7 +10,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import etf.ri.rma.rma26p19593.data.StatusKviz
+import etf.ri.rma.rma26p19593.data.models.StatusKviz
 
 @Composable
 fun KvizHeader(predmet: String, status: StatusKviz) {

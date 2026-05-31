@@ -8,8 +8,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import etf.ri.rma.rma26p19593.data.GrupaStaticData
-import etf.ri.rma.rma26p19593.data.PredmetStaticData
 import etf.ri.rma.rma26p19593.viewmodel.KlasaViewModel
 
 @Composable
@@ -17,19 +15,13 @@ fun UpisNaPredmet(viewModel: KlasaViewModel) {
 
     val godine = listOf("1", "2", "3", "4", "5")
 
-    val dostupniPredmeti = PredmetStaticData.getAll().filter {
-        it.godina.toString() == viewModel.selectedGodina &&
-                it !in PredmetStaticData.getUpisani()
+    val dostupniPredmeti = viewModel.predmeti.filter {
+        it.godina.toString() == viewModel.selectedGodina
     }
 
-    val dostupneGrupe = viewModel.selectedPredmet?.let {
-        GrupaStaticData.getGrupaFromPredmet(it.naziv)
-    } ?: emptyList()
+    val dostupneGrupe = viewModel.grupe
 
     Column(modifier = Modifier.padding(16.dp)) {
-
-        //u Dropdown.kt je implementirano kao ExposedDropdownMenuBox
-        //da ne ponavljam velik kod svaki put
 
         Dropdown(
             "Godina",
@@ -50,7 +42,10 @@ fun UpisNaPredmet(viewModel: KlasaViewModel) {
             {
                 viewModel.selectedPredmet =
                     dostupniPredmeti.find { p -> p.naziv == it }
+
                 viewModel.selectedGrupa = null
+
+                viewModel.ucitajGrupeZaPredmet()
             },
             "odabirPredmet"
         )
@@ -67,10 +62,13 @@ fun UpisNaPredmet(viewModel: KlasaViewModel) {
         )
 
         Button(
-            onClick = { viewModel.upisi() },
-            enabled = viewModel.selectedGodina.isNotEmpty()
-                    && viewModel.selectedPredmet != null
-                    && viewModel.selectedGrupa != null,
+            onClick = {
+                viewModel.upisi()
+            },
+            enabled =
+                viewModel.selectedGodina.isNotEmpty() &&
+                        viewModel.selectedPredmet != null &&
+                        viewModel.selectedGrupa != null,
             modifier = Modifier.testTag("dodajPredmetDugme")
         ) {
             Text("Upiši me")

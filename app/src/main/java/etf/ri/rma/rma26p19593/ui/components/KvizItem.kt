@@ -7,8 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-
-import etf.ri.rma.rma26p19593.data.*
+import etf.ri.rma.rma26p19593.data.models.*
 
 
 //funkcija koja spaja KvizBody i KvizHeader u Card tjst jedan Kviz
@@ -26,7 +25,7 @@ fun KvizItem(
     ) {
 
         Column {
-            KvizHeader(kviz.nazivPredmeta, status)
+            KvizHeader(kviz.nazivPredmeta ?: "", status)
             KvizBody(kviz, status)
         }
     }

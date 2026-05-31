@@ -4,20 +4,42 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
-import etf.ri.rma.rma26p19593.data.*
+import androidx.lifecycle.viewModelScope
+import etf.ri.rma.rma26p19593.data.models.Grupa
+import etf.ri.rma.rma26p19593.data.models.Kviz
+import etf.ri.rma.rma26p19593.data.models.Predmet
+import etf.ri.rma.rma26p19593.data.repositories.AccountRepository
+import etf.ri.rma.rma26p19593.data.repositories.KvizRepository
+import etf.ri.rma.rma26p19593.data.repositories.PredmetIGrupaRepository
+import kotlinx.coroutines.launch
+import etf.ri.rma.rma26p19593.data.models.StatusKviz
 
 class KlasaViewModel : ViewModel() {
 
     var selectedFilter by mutableStateOf("Svi moji kvizovi")
-    var kvizovi by mutableStateOf(listOf<Kviz>())
+
+    var kvizovi by mutableStateOf<List<Kviz>>(emptyList())
+
+    var predmeti by mutableStateOf<List<Predmet>>(emptyList())
+
+    var grupe by mutableStateOf<List<Grupa>>(emptyList())
 
     var selectedGodina by mutableStateOf("")
+
     var selectedPredmet by mutableStateOf<Predmet?>(null)
+
     var selectedGrupa by mutableStateOf<Grupa?>(null)
 
-
     init {
-        loadKvizovi()
+        viewModelScope.launch {
+
+            AccountRepository.postaviHash("demo")
+
+            predmeti =
+                PredmetIGrupaRepository.getPredmeti()
+
+            loadKvizovi()
+        }
     }
 
     fun setFilter(filter: String) {
@@ -26,33 +48,75 @@ class KlasaViewModel : ViewModel() {
     }
 
     fun loadKvizovi() {
-        kvizovi = when (selectedFilter) {
-            "Svi moji kvizovi" -> KvizStaticData.getUpisani()
-            "Svi kvizovi" -> KvizStaticData.getAll()
-            "Urađeni kvizovi" -> KvizStaticData.getDone()
-            "Budući kvizovi" -> KvizStaticData.getFuture()
-            "Prošli kvizovi (neurađeni)" -> KvizStaticData.getNotTaken()
-            else -> emptyList()
-        }.sortedBy { it.datumPocetak }
+
+        viewModelScope.launch {
+
+            try {
+
+                val sviKvizovi =
+                    KvizRepository.getAll()
+
+                val upisaniKvizovi =
+                    KvizRepository.getUpisani()
+
+                kvizovi = when (selectedFilter) {
+
+                    "Svi kvizovi" ->
+                        sviKvizovi
+
+                    "Svi moji kvizovi" ->
+                        upisaniKvizovi
+
+                    else ->
+                        sviKvizovi
+                }
+
+            } catch (e: Exception) {
+                kvizovi = emptyList()
+            }
+        }
     }
 
+    fun ucitajGrupeZaPredmet() {
+
+        val predmet = selectedPredmet ?: return
+
+        viewModelScope.launch {
+
+            try {
+
+                grupe =
+                    PredmetIGrupaRepository
+                        .getGrupeZaPredmet(predmet.id)
+
+            } catch (e: Exception) {
+                grupe = emptyList()
+            }
+        }
+    }
 
     fun upisi() {
-        val predmet = selectedPredmet
-        val grupa = selectedGrupa
 
-        if (predmet != null && grupa != null) {
-            PredmetStaticData.upisiKorisnika(predmet)
-            GrupaStaticData.upisi(grupa)
+        val grupa = selectedGrupa ?: return
 
-            loadKvizovi()
+        viewModelScope.launch {
 
-            selectedPredmet = null
-            selectedGrupa = null
+            try {
+
+                PredmetIGrupaRepository
+                    .upisiUGrupu(grupa.id)
+
+                loadKvizovi()
+
+                selectedPredmet = null
+                selectedGrupa = null
+
+            } catch (_: Exception) {
+            }
         }
     }
 
     fun getStatus(kviz: Kviz): StatusKviz {
-        return kviz.getStatus(KvizStaticData.getReferentDate())
+        return StatusKviz.ZELENA
     }
 }
