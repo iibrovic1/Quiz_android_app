@@ -29,7 +29,9 @@ fun KvizBody(
 
         Text(text = kviz.naziv)
 
-        Text(text = kviz.datumPocetka)
+        Text(
+            text = kviz.datumPocetka.substring(0, 10)
+        )
 
         Row(
             modifier = Modifier.fillMaxWidth(),

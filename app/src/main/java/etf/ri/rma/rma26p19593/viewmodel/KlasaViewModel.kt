@@ -137,7 +137,28 @@ class KlasaViewModel : ViewModel() {
     }
 
     fun getStatus(kviz: Kviz): StatusKviz {
-        return StatusKviz.ZELENA
+
+        val danas = java.time.LocalDate.now()
+
+        val pocetak = java.time.LocalDate.parse(
+            kviz.datumPocetka.substringBefore("T")
+        )
+
+        val kraj = java.time.LocalDate.parse(
+            kviz.datumKraj.substringBefore("T")
+        )
+
+        return when {
+
+            danas.isBefore(pocetak) ->
+                StatusKviz.ZUTA
+
+            danas.isAfter(kraj) ->
+                StatusKviz.CRVENA
+
+            else ->
+                StatusKviz.ZELENA
+        }
     }
 
     fun ucitajPitanja(idKviza: Int) {
