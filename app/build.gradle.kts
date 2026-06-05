@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "etf.ri.rma.rma26p19593"
+    namespace = "ba.etf.rma26.projekat"
     compileSdk {
         version = release(36) {
             minorApiLevel = 1
