@@ -17,9 +17,12 @@ object TakeKvizRepository {
     }
 
     suspend fun getPocetiKvizovi(): List<KvizTaken>? {
-
-        val hash = AccountRepository.getHash()
-
-        return RetrofitInstance.api.getPocetiKvizovi(hash)
+        return try {
+            RetrofitInstance.api.getPocetiKvizovi(
+                AccountRepository.getHash()
+            )
+        } catch (e: Exception) {
+            emptyList()
+        }
     }
 }

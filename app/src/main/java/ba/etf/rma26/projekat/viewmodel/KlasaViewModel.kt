@@ -42,14 +42,19 @@ class KlasaViewModel : ViewModel() {
     var selectedGrupa by mutableStateOf<Grupa?>(null)
 
     init {
+
         viewModelScope.launch {
 
-            AccountRepository.postaviHash("demo")
+            AccountRepository.hashFlow.collect { hash ->
 
-            predmeti =
-                PredmetIGrupaRepository.getPredmeti()
+                if (hash.isNotBlank()) {
 
-            loadKvizovi()
+                    predmeti =
+                        PredmetIGrupaRepository.getPredmeti()
+
+                    loadKvizovi()
+                }
+            }
         }
     }
 

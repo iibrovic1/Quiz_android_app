@@ -14,15 +14,25 @@ object PredmetIGrupaRepository {
         return RetrofitInstance.api.getGrupe()
     }
 
-    suspend fun getGrupeZaPredmet(idPredmeta: Int): List<Grupa> {
-        return RetrofitInstance.api.getGrupeZaPredmet(idPredmeta)
+    suspend fun getGrupeZaPredmet(idPredmeta:Int): List<Grupa> {
+        return try {
+            RetrofitInstance.api.getGrupeZaPredmet(idPredmeta)
+        } catch (e: Exception) {
+            emptyList()
+        }
     }
 
-    suspend fun upisiUGrupu(idGrupa: Int): Boolean {
-        val hash = AccountRepository.getHash()
-        return RetrofitInstance.api.upisiUGrupu(hash, idGrupa)
+    suspend fun upisiUGrupu(idGrupa:Int): Boolean {
+        return try {
+            RetrofitInstance.api.upisiUGrupu(
+                AccountRepository.getHash(),
+                idGrupa
+            )
+            true
+        } catch (e: Exception) {
+            false
+        }
     }
-
     suspend fun getUpisaneGrupe(): List<Grupa> {
         val hash = AccountRepository.getHash()
         return RetrofitInstance.api.getUpisaneGrupe(hash)
