@@ -18,8 +18,12 @@ import ba.etf.rma26.projekat.data.repositories.PitanjeKvizRepository
 import ba.etf.rma26.projekat.data.models.KvizTaken
 import ba.etf.rma26.projekat.data.repositories.TakeKvizRepository
 import ba.etf.rma26.projekat.data.repositories.OdgovorRepository
+import java.time.LocalDate
+
 
 class KlasaViewModel : ViewModel() {
+
+    var pocetiKvizovi by mutableStateOf<List<KvizTaken>>(emptyList())
 
     var trenutniKvizTaken by mutableStateOf<KvizTaken?>(null)
 
@@ -43,6 +47,7 @@ class KlasaViewModel : ViewModel() {
 
     init {
 
+        
         viewModelScope.launch {
 
             AccountRepository.hashFlow.collect { hash ->
@@ -92,8 +97,25 @@ class KlasaViewModel : ViewModel() {
                     "Svi moji kvizovi" ->
                         upisaniKvizovi
 
+                    "Urađeni kvizovi" ->
+                        upisaniKvizovi.filter {
+                            getStatus(it) == StatusKviz.PLAVA
+                        }
+
+                    "Budući kvizovi" ->
+                        upisaniKvizovi.filter {
+                            getStatus(it) == StatusKviz.ZUTA
+                        }
+
+                    "Prošli kvizovi (neurađeni)" ->
+                        upisaniKvizovi.filter {
+                            getStatus(it) == StatusKviz.CRVENA
+                        }
+
                     else ->
-                        sviKvizovi
+                        upisaniKvizovi
+                }.sortedBy {
+                    it.datumPocetka
                 }
 
             } catch (e: Exception) {
@@ -143,17 +165,25 @@ class KlasaViewModel : ViewModel() {
 
     fun getStatus(kviz: Kviz): StatusKviz {
 
-        val danas = java.time.LocalDate.now()
+        val danas = LocalDate.now()
 
-        val pocetak = java.time.LocalDate.parse(
-            kviz.datumPocetka.substringBefore("T")
-        )
+        val pocetak =
+            LocalDate.parse(
+                kviz.datumPocetka.substringBefore("T")
+            )
 
-        val kraj = java.time.LocalDate.parse(
-            kviz.datumKraj.substringBefore("T")
-        )
+        val kraj =
+            LocalDate.parse(
+                kviz.datumKraj.substringBefore("T")
+            )
+
+        val kvizTaken =
+            trenutniKvizTaken?.idKviza == kviz.id
 
         return when {
+
+            kvizTaken ->
+                StatusKviz.PLAVA
 
             danas.isBefore(pocetak) ->
                 StatusKviz.ZUTA

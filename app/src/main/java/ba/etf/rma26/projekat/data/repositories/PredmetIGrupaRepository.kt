@@ -24,11 +24,12 @@ object PredmetIGrupaRepository {
 
     suspend fun upisiUGrupu(idGrupa:Int): Boolean {
         return try {
+
             RetrofitInstance.api.upisiUGrupu(
                 AccountRepository.getHash(),
                 idGrupa
             )
-            true
+
         } catch (e: Exception) {
             false
         }
