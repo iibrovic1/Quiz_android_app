@@ -2,8 +2,10 @@ package ba.etf.rma26.projekat.ui.components
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -73,5 +75,27 @@ fun UpisNaPredmet(viewModel: KlasaViewModel) {
         ) {
             Text("Upiši me")
         }
+    }
+
+    viewModel.upisRezultat?.let { uspjeh ->
+        AlertDialog(
+            onDismissRequest = { viewModel.resetUpisRezultat() },
+            title = {
+                Text(if (uspjeh) "Upis uspješan" else "Upis neuspješan")
+            },
+            text = {
+                Text(
+                    if (uspjeh)
+                        "Uspješno ste upisani u odabranu grupu."
+                    else
+                        "Upis nije uspio. Molimo pokušajte ponovo."
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = { viewModel.resetUpisRezultat() }) {
+                    Text("U redu")
+                }
+            }
+        )
     }
 }

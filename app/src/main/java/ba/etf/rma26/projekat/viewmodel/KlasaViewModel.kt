@@ -31,6 +31,8 @@ class KlasaViewModel : ViewModel() {
 
     var rezultat by mutableStateOf<Int?>(null)
 
+    var upisRezultat by mutableStateOf<Boolean?>(null)
+
     var selectedFilter by mutableStateOf("Svi moji kvizovi")
 
     var kvizovi by mutableStateOf<List<Kviz>>(emptyList())
@@ -150,17 +152,25 @@ class KlasaViewModel : ViewModel() {
 
             try {
 
-                PredmetIGrupaRepository
+                val uspjeh = PredmetIGrupaRepository
                     .upisiUGrupu(grupa.id)
 
-                loadKvizovi()
+                upisRezultat = uspjeh
 
-                selectedPredmet = null
-                selectedGrupa = null
+                if (uspjeh) {
+                    loadKvizovi()
+                    selectedPredmet = null
+                    selectedGrupa = null
+                }
 
             } catch (_: Exception) {
+                upisRezultat = false
             }
         }
+    }
+
+    fun resetUpisRezultat() {
+        upisRezultat = null
     }
 
     fun getStatus(kviz: Kviz): StatusKviz {
