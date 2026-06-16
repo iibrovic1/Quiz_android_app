@@ -101,17 +101,17 @@ class KlasaViewModel : ViewModel() {
 
                     "Urađeni kvizovi" ->
                         upisaniKvizovi.filter {
-                            getStatus(it) == StatusKviz.PLAVA
+                            getStatus(it) == StatusKviz.URADJEN
                         }
 
                     "Budući kvizovi" ->
                         upisaniKvizovi.filter {
-                            getStatus(it) == StatusKviz.ZUTA
+                            getStatus(it) == StatusKviz.BUDUCI
                         }
 
                     "Prošli kvizovi (neurađeni)" ->
                         upisaniKvizovi.filter {
-                            getStatus(it) == StatusKviz.CRVENA
+                            getStatus(it) == StatusKviz.PROPUSTEN
                         }
 
                     else ->
@@ -193,16 +193,16 @@ class KlasaViewModel : ViewModel() {
         return when {
 
             kvizTaken ->
-                StatusKviz.PLAVA
+                StatusKviz.URADJEN
 
             danas.isBefore(pocetak) ->
-                StatusKviz.ZUTA
+                StatusKviz.BUDUCI
 
             danas.isAfter(kraj) ->
-                StatusKviz.CRVENA
+                StatusKviz.PROPUSTEN
 
             else ->
-                StatusKviz.ZELENA
+                StatusKviz.AKTIVAN
         }
     }
 

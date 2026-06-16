@@ -9,7 +9,9 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import ba.etf.rma26.projekat.R
 import ba.etf.rma26.projekat.viewmodel.KlasaViewModel
 
 @Composable
@@ -65,7 +67,7 @@ fun PitanjaScreen(
                         }
                     }
                 ) {
-                    Text("Pošalji odgovor")
+                    Text(stringResource(R.string.posalji_odgovor))
                 }
             }
         }
@@ -75,7 +77,7 @@ fun PitanjaScreen(
             viewModel.rezultat?.let {
 
                 Text(
-                    text = "Rezultat: $it",
+                    text = stringResource(R.string.rezultat, it),
                     modifier = Modifier.padding(16.dp)
                 )
             }

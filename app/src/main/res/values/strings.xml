@@ -1,3 +1,35 @@
 <resources>
     <string name="app_name">RMA26P19593</string>
+
+    <!-- Upis na predmet -->
+    <string name="upisi_me">Upiši me</string>
+    <string name="upis_uspjesan">Upis uspješan</string>
+    <string name="upis_neuspjesan">Upis neuspješan</string>
+    <string name="upis_uspjesan_poruka">Uspješno ste upisani u odabranu grupu.</string>
+    <string name="upis_neuspjesan_poruka">Upis nije uspio. Molimo pokušajte ponovo.</string>
+    <string name="u_redu">U redu</string>
+    <string name="godina">Godina</string>
+    <string name="predmet">Predmet</string>
+    <string name="grupa">Grupa</string>
+
+    <!-- Filter ekran -->
+    <string name="filteri">Filteri</string>
+    <string name="pronadjeno_kvizova">Pronađeno je %d kvizova</string>
+    <string name="prikazi_kvizove">Prikaži kvizove</string>
+    <string name="filter_label">Filter</string>
+
+    <!-- Kviz lista -->
+    <string name="nema_kvizova">Nema kvizova za odabrani filter.</string>
+
+    <!-- Help legenda -->
+    <string name="legenda_naslova">Legenda statusa kviza</string>
+    <string name="status_aktivan">Aktivan kviz — može se rješavati</string>
+    <string name="status_uradjen">Urađen kviz</string>
+    <string name="status_buduci">Budući kviz — još nije počeo</string>
+    <string name="status_propusten">Prošli kviz — nije urađen</string>
+    <string name="zatvori">Zatvori</string>
+
+    <!-- Pitanja ekran -->
+    <string name="posalji_odgovor">Pošalji odgovor</string>
+    <string name="rezultat">Rezultat: %d</string>
 </resources>

@@ -9,7 +9,9 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import ba.etf.rma26.projekat.R
 import ba.etf.rma26.projekat.viewmodel.KlasaViewModel
 
 @Composable
@@ -26,7 +28,7 @@ fun UpisNaPredmet(viewModel: KlasaViewModel) {
     Column(modifier = Modifier.padding(16.dp)) {
 
         Dropdown(
-            "Godina",
+            stringResource(R.string.godina),
             viewModel.selectedGodina,
             godine,
             {
@@ -38,7 +40,7 @@ fun UpisNaPredmet(viewModel: KlasaViewModel) {
         )
 
         Dropdown(
-            "Predmet",
+            stringResource(R.string.predmet),
             viewModel.selectedPredmet?.naziv ?: "",
             dostupniPredmeti.map { it.naziv },
             {
@@ -53,7 +55,7 @@ fun UpisNaPredmet(viewModel: KlasaViewModel) {
         )
 
         Dropdown(
-            "Grupa",
+            stringResource(R.string.grupa),
             viewModel.selectedGrupa?.naziv ?: "",
             dostupneGrupe.map { it.naziv },
             {
@@ -73,7 +75,7 @@ fun UpisNaPredmet(viewModel: KlasaViewModel) {
                         viewModel.selectedGrupa != null,
             modifier = Modifier.testTag("dodajPredmetDugme")
         ) {
-            Text("Upiši me")
+            Text(stringResource(R.string.upisi_me))
         }
     }
 
@@ -81,19 +83,14 @@ fun UpisNaPredmet(viewModel: KlasaViewModel) {
         AlertDialog(
             onDismissRequest = { viewModel.resetUpisRezultat() },
             title = {
-                Text(if (uspjeh) "Upis uspješan" else "Upis neuspješan")
+                Text(stringResource(if (uspjeh) R.string.upis_uspjesan else R.string.upis_neuspjesan))
             },
             text = {
-                Text(
-                    if (uspjeh)
-                        "Uspješno ste upisani u odabranu grupu."
-                    else
-                        "Upis nije uspio. Molimo pokušajte ponovo."
-                )
+                Text(stringResource(if (uspjeh) R.string.upis_uspjesan_poruka else R.string.upis_neuspjesan_poruka))
             },
             confirmButton = {
                 TextButton(onClick = { viewModel.resetUpisRezultat() }) {
-                    Text("U redu")
+                    Text(stringResource(R.string.u_redu))
                 }
             }
         )

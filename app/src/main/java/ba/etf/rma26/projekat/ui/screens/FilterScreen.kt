@@ -9,8 +9,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import ba.etf.rma26.projekat.R
 import ba.etf.rma26.projekat.ui.components.FilterDropdown
 import ba.etf.rma26.projekat.ui.components.UpisNaPredmet
 import ba.etf.rma26.projekat.viewmodel.KlasaViewModel
@@ -24,7 +26,7 @@ fun FilterScreen(navController: NavController, viewModel: KlasaViewModel) {
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        Text("Filteri")
+        Text(stringResource(R.string.filteri))
 
         FilterDropdown(
             selected = viewModel.selectedFilter,
@@ -36,7 +38,7 @@ fun FilterScreen(navController: NavController, viewModel: KlasaViewModel) {
         Spacer(modifier = Modifier.height(8.dp))
 
         Text(
-            text = "Pronađeno je ${viewModel.kvizovi.size} kvizova",
+            text = stringResource(R.string.pronadjeno_kvizova, viewModel.kvizovi.size),
             modifier = Modifier.testTag("brojKvizova")
         )
 
@@ -48,7 +50,7 @@ fun FilterScreen(navController: NavController, viewModel: KlasaViewModel) {
             },
             modifier = Modifier.testTag("prikaziKvizoveDugme")
         ) {
-            Text("Prikaži kvizove")
+            Text(stringResource(R.string.prikazi_kvizove))
         }
     }
 }

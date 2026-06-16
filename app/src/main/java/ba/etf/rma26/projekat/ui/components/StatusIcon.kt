@@ -15,10 +15,10 @@ fun StatusIcon(status: StatusKviz) {
 
     //par, funkcija na osnovu primljenog statusa dodjeljuje par id-description
     val (iconRes, description) = when (status) {
-        StatusKviz.PLAVA -> Pair(R.drawable.plava, "Plava")
-        StatusKviz.ZELENA -> Pair(R.drawable.zelena, "Zelena")
-        StatusKviz.ZUTA -> Pair(R.drawable.zuta, "Žuta")
-        StatusKviz.CRVENA -> Pair(R.drawable.crvena, "Crvena")
+        StatusKviz.URADJEN   -> Pair(R.drawable.plava,  "Urađen")
+        StatusKviz.AKTIVAN   -> Pair(R.drawable.zelena, "Aktivan")
+        StatusKviz.BUDUCI    -> Pair(R.drawable.zuta,   "Budući")
+        StatusKviz.PROPUSTEN -> Pair(R.drawable.crvena, "Propušten")
     }
 //onda se na osnovu tog para kreira image odnosno indikator statusa
     Image(

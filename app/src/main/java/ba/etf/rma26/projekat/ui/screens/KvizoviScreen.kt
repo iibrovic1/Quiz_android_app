@@ -19,9 +19,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
+import ba.etf.rma26.projekat.R
 import ba.etf.rma26.projekat.data.models.StatusKviz
 import ba.etf.rma26.projekat.ui.components.KvizList
 import ba.etf.rma26.projekat.ui.components.StatusIcon
@@ -37,14 +39,14 @@ fun KvizoviScreen(navController: NavController, viewModel: KlasaViewModel) {
     if (showHelp) {
         AlertDialog(
             onDismissRequest = { showHelp = false },
-            title = { Text("Legenda statusa kviza") },
+            title = { Text(stringResource(R.string.legenda_naslova)) },
             text = {
                 Column {
                     val stavke = listOf(
-                        StatusKviz.ZELENA to "Aktivan kviz — može se rješavati",
-                        StatusKviz.PLAVA  to "Urađen kviz",
-                        StatusKviz.ZUTA   to "Budući kviz — još nije počeo",
-                        StatusKviz.CRVENA to "Prošli kviz — nije urađen"
+                        StatusKviz.AKTIVAN   to stringResource(R.string.status_aktivan),
+                        StatusKviz.URADJEN   to stringResource(R.string.status_uradjen),
+                        StatusKviz.BUDUCI    to stringResource(R.string.status_buduci),
+                        StatusKviz.PROPUSTEN to stringResource(R.string.status_propusten)
                     )
                     stavke.forEach { (status, opis) ->
                         Row(
@@ -60,7 +62,7 @@ fun KvizoviScreen(navController: NavController, viewModel: KlasaViewModel) {
             },
             confirmButton = {
                 TextButton(onClick = { showHelp = false }) {
-                    Text("Zatvori")
+                    Text(stringResource(R.string.zatvori))
                 }
             }
         )

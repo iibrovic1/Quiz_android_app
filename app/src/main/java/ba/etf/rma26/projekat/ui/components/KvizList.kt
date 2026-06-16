@@ -6,17 +6,17 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
-
-import androidx.compose.foundation.lazy.items
-
-import ba.etf.rma26.projekat.viewmodel.KlasaViewModel
+import ba.etf.rma26.projekat.R
 import ba.etf.rma26.projekat.data.models.Kviz
+import ba.etf.rma26.projekat.viewmodel.KlasaViewModel
 
 
 //Lista Kvizova (KvizItem-a)
@@ -35,7 +35,7 @@ fun KvizList(
             contentAlignment = Alignment.Center
         ) {
             Text(
-                text = "Nema kvizova za odabrani filter.",
+                text = stringResource(R.string.nema_kvizova),
                 textAlign = TextAlign.Center
             )
         }
